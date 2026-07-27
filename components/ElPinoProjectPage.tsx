@@ -100,11 +100,17 @@ const nearby = [
 ];
 
 
-const currentProject = getProjectBySlug("el-pino-realm");
+function requireProject(slug: string) {
+  const project = getProjectBySlug(slug);
 
-if (!currentProject) {
-  throw new Error("Không tìm thấy dữ liệu dự án El Pino Realm.");
+  if (!project) {
+    throw new Error(`Không tìm thấy dữ liệu dự án: ${slug}`);
+  }
+
+  return project;
 }
+
+const currentProject = requireProject("el-pino-realm");
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const common = {
